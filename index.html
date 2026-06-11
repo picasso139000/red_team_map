@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنهج المدمج — eJPT · CEH · OSCP (شابتر لكل موضوع)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#0e1117;--panel:#11151d;--panel2:#161b25;--line:#222a38;--line2:#2c3647;
+  --txt:#e6e9ef;--muted:#8a93a6;--dim:#5b6478;--red:#ff3b3b;--red2:#c81e1e;--redglow:rgba(255,59,59,.35);
+  --amber:#ffb454;--green:#3ddc84;--cyan:#4dd0e1;--orange:#ff7a45;
+  --ejpt:#4dd0e1;--ceh:#ffb454;--oscp:#ff3b3b;
+  --mono:'JetBrains Mono',monospace;--sans:'IBM Plex Sans Arabic',sans-serif;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 100% -5%,rgba(255,59,59,.10),transparent 60%),radial-gradient(700px 500px at -10% 0%,rgba(77,208,225,.06),transparent 55%),linear-gradient(180deg,#0a0c10,#080a0e);background-attachment:fixed;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+header{padding:46px 0 24px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
+h1{font-size:clamp(26px,5vw,46px);line-height:1.14;margin:14px 0 6px;font-weight:700;letter-spacing:-.5px}
+h1 .accent{color:var(--red);text-shadow:0 0 26px var(--redglow)}
+.lede{color:var(--muted);max-width:700px;font-size:15.5px}
+.lede b{color:var(--amber)}
+.brandline{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:14px}
+.brandline b{color:var(--amber)}
+
+.term{margin:22px 0 8px;background:#080a0e;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 60px -30px #000}
+.term .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0c0f15;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}.dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+.term .bartitle{margin-inline-start:auto;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.term .body{padding:15px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.95}
+.term .body .p{color:var(--green)}.term .body .c{color:var(--cyan)}.term .body .m{color:var(--muted)}.term .body .r{color:var(--red)}.term .body .a{color:var(--amber)}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.lg{font-family:var(--mono);font-size:12px;display:flex;align-items:center;gap:7px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:7px 13px;border-radius:99px}
+.lg .sq{width:11px;height:11px;border-radius:3px}
+.lg.e .sq{background:var(--ejpt)}.lg.c .sq{background:var(--ceh)}.lg.o .sq{background:var(--oscp)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat .n{font-family:var(--mono);font-size:24px;font-weight:700}.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+
+.dock{position:sticky;top:0;z-index:30;margin:22px -20px 0;padding:12px 20px;background:rgba(10,12,16,.85);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dock .inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.filters{display:flex;gap:6px}
+.filt{font-family:var(--mono);font-size:11px;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:6px 12px;border-radius:99px;cursor:pointer;transition:.2s}
+.filt:hover{color:var(--txt)}
+.filt.on{color:#0a0c10;font-weight:700}
+.filt.all.on{background:var(--txt);border-color:var(--txt)}
+.filt.ejpt.on{background:var(--ejpt);border-color:var(--ejpt)}
+.filt.ceh.on{background:var(--ceh);border-color:var(--ceh)}
+.filt.oscp.on{background:var(--oscp);border-color:var(--oscp)}
+.dock .lbl{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;margin-inline-start:auto}.dock .lbl b{color:var(--red);font-size:14px}
+.pbar{flex:1;min-width:110px;height:8px;background:#0c0f15;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.pbar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--red2),var(--red));box-shadow:0 0 14px var(--redglow);transition:width .4s;border-radius:99px}
+.dock button.rst{font-family:var(--mono);font-size:11px;background:transparent;color:var(--dim);border:1px solid var(--line2);padding:6px 10px;border-radius:8px;cursor:pointer}
+.dock button.rst:hover{color:var(--red);border-color:var(--red)}
+
+.phase{margin:40px 0 0;scroll-margin-top:72px}
+.phead{display:flex;align-items:center;gap:13px;padding:12px 0 6px;border-bottom:1px dashed var(--line2)}
+.pbadge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;color:#0a0c10;background:var(--red);padding:6px 11px;border-radius:8px;white-space:nowrap}
+.phead h2{margin:0;font-size:19px;font-weight:700}
+
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:11px 0;overflow:hidden;transition:opacity .25s,filter .25s}
+.chap.dim{opacity:.32;filter:grayscale(.6)}
+.chead{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;user-select:none;transition:.2s}
+.chead:hover{background:var(--panel2)}
+.cbx{flex:none;width:18px;height:18px;border:1px solid var(--line2);border-radius:5px;position:relative;transition:.15s}
+.chead:hover .cbx{border-color:var(--red)}
+.chap.done .cbx{background:var(--red);border-color:var(--red)}
+.chap.done .cbx::after{content:"✓";position:absolute;inset:0;color:#0a0c10;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cno{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);background:#0c0f15;border:1px solid var(--line2);min-width:42px;text-align:center;padding:5px 0;border-radius:7px}
+.ctitle{flex:1;font-weight:600;font-size:15px}
+.chap.done .ctitle{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--red2)}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.5px}
+.tag.ejpt{background:rgba(77,208,225,.14);color:var(--ejpt);border:1px solid rgba(77,208,225,.4)}
+.tag.ceh{background:rgba(255,180,84,.13);color:var(--ceh);border:1px solid rgba(255,180,84,.4)}
+.tag.oscp{background:rgba(255,59,59,.13);color:var(--oscp);border:1px solid rgba(255,59,59,.4)}
+.chev{font-family:var(--mono);color:var(--red);transition:transform .25s;font-size:12px}
+.chap.open .chev{transform:rotate(90deg)}
+.cbody{display:none;padding:6px 16px 15px 44px;border-top:1px solid var(--line)}
+.chap.open .cbody{display:block}
+.cbody ul{margin:8px 0 0;padding:0;list-style:none}
+.cbody li{position:relative;padding-inline-start:18px;margin:5px 0;font-size:13.5px;color:#cbd2de}
+.cbody li::before{content:"▹";position:absolute;inset-inline-start:0;color:var(--red);font-family:var(--mono)}
+
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--amber)}.note a{color:var(--cyan);text-decoration:none}
+footer{padding:32px 0 60px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11.5px;border-top:1px solid var(--line);margin-top:28px}
+footer b{color:var(--red)}.glow{color:var(--red);text-shadow:0 0 18px var(--redglow)}
+/* rooms library */
+.rdock{display:flex;align-items:center;gap:12px;margin:12px 0 8px;flex-wrap:wrap;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rdock .lbl{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.rdock .lbl b{color:var(--green)}
+.rdock .rst{font-family:var(--mono);font-size:11px;background:transparent;color:var(--dim);border:1px solid var(--line2);padding:6px 10px;border-radius:8px;cursor:pointer}
+.rdock .rst:hover{color:var(--green);border-color:var(--green)}
+.rcat{background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:11px 0;overflow:hidden}
+.rcathead{display:flex;align-items:center;gap:12px;padding:12px 15px;cursor:pointer;user-select:none;transition:.2s}
+.rcathead:hover{background:var(--panel2)}
+.rcaticon{font-size:18px}
+.rcattitle{flex:1;font-weight:600;font-size:15px}
+.rcatcount{font-family:var(--mono);font-size:11px;color:var(--muted);background:#0c0f15;border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.rcatbody{display:none;padding:6px 14px 14px;border-top:1px solid var(--line)}
+.rcat.open .rcatbody{display:block}
+.rcat.open .chev{transform:rotate(90deg)}
+.rlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ritem{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.ritem .rbx{flex:none;width:16px;height:16px;border:1px solid var(--line2);border-radius:5px;cursor:pointer;position:relative;transition:.15s}
+.ritem .rbx:hover{border-color:var(--green)}
+.ritem.done .rbx{background:var(--green);border-color:var(--green)}
+.ritem.done .rbx::after{content:"✓";position:absolute;inset:0;color:#0a0c10;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ritem a{flex:1;color:#dbe2ec;text-decoration:none;font-size:13.5px}
+.ritem a:hover{color:var(--red)}
+.ritem.done a{color:var(--dim);text-decoration:line-through;text-decoration-color:#2c3647}
+.diff{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;text-transform:uppercase;border:1px solid;white-space:nowrap}
+.diff.info{color:#7aa7ff;border-color:rgba(122,167,255,.4)}
+.diff.easy{color:var(--green);border-color:rgba(61,220,132,.4)}
+.diff.medium{color:var(--amber);border-color:rgba(255,180,84,.4)}
+.diff.hard{color:var(--orange);border-color:rgba(255,122,69,.4)}
+.diff.insane{color:var(--red);border-color:rgba(255,59,59,.4)}
+.fb{font-family:var(--mono);font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.fb.free{color:var(--green);background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.3)}
+.fb.prem{color:var(--amber);background:rgba(255,180,84,.1);border:1px solid rgba(255,180,84,.3)}
+::selection{background:var(--red);color:#0a0c10}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Merged Official Syllabus // Chapter per Topic</div>
+    <h1>المنهج <span class="accent">المدمج</span><br>eJPT · CEH · OSCP</h1>
+    <p class="lede">دمج لمحتوى الشهادات الثلاثة من <b>مصادرها الرسمية</b> (INE / EC-Council / OffSec)، موحّد ومرتّب بحيث <b>كل موضوع = شابتر</b>. كل شابتر معلّم بالشهادة/الشهادات اللي بتغطّيه، وتقدر تفلتر حسب الشهادة.</p>
+    <div class="brandline">// إعداد <b>دكتور / محمود احمد</b> — اضغط الشابتر تشوف نقاطه، واضغط المربع لتعليمه كمكتمل</div>
+
+    <div class="term">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="bartitle">operator@redteam: ~/merge-syllabi</span></div>
+      <div class="body">
+        <div><span class="p">$</span> <span class="c">merge</span> <span class="m">--src</span> <span class="a">ine/PTSv2</span> <span class="a">eccouncil/CEHv13</span> <span class="a">offsec/PEN-200</span> <span class="m">--dedupe</span></div>
+        <div><span class="m">parsed:</span> eJPT(4 domains) + CEH(20 modules) + OSCP(PWK v3.0)</div>
+        <div><span class="r">[✓]</span> <span class="m">merged & de-duplicated →</span> <span class="a">46 chapters</span> <span class="m">across 13 phases</span></div>
+        <div><span class="p">$</span> <span class="c">_</span></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="lg e"><span class="sq"></span> eJPTv2 — INE PTSv2</span>
+      <span class="lg c"><span class="sq"></span> CEH v13 — EC-Council</span>
+      <span class="lg o"><span class="sq"></span> OSCP — OffSec PEN-200</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">46</div><div class="l">شابتر (موضوع)</div></div>
+      <div class="stat"><div class="n">13</div><div class="l">مراحل (Phases)</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">شهادات مدمجة</div></div>
+      <div class="stat"><div class="n" id="filtcount">46</div><div class="l">ظاهر حاليًا</div></div>
+    </div>
+  </header>
+
+  <div class="dock"><div class="inner">
+    <div class="filters">
+      <button class="filt all on" data-f="all">الكل</button>
+      <button class="filt ejpt" data-f="ejpt">eJPT</button>
+      <button class="filt ceh" data-f="ceh">CEH</button>
+      <button class="filt oscp" data-f="oscp">OSCP</button>
+    </div>
+    <div class="pbar"><i id="globalbar"></i></div>
+    <span class="lbl">مكتمل: <b id="pct">0%</b> <span style="color:var(--dim)" id="counter">0/46</span></span>
+    <button class="rst" id="reset">reset</button>
+  </div></div>
+
+  <main id="plan"></main>
+
+  <section class="phase" id="rooms" style="margin-top:54px">
+    <div class="phead"><span class="pbadge" style="background:var(--green);color:#062014"> LABS </span><h2>مكتبة غرف TryHackMe — مقسّمة حسب الموضوع</h2></div>
+    <div style="color:var(--muted);font-size:13.5px;margin:10px 0 2px">غرف مختارة من TryHackMe مرتّبة حسب الموضوع (ويندوز، ويب، شبكات، AD، تصعيد صلاحيات، تشفير...). <b id="roomstotal" style="color:var(--green)">0</b> غرفة. <span class="fb free" style="display:inline-block">FREE</span> مجانية · <span class="fb prem" style="display:inline-block">PREM</span> تتطلب اشتراك (راجع القفل على الموقع).</div>
+    <div class="rdock">
+      <span class="lbl">مكتمل: <b id="roomspct">0%</b></span>
+      <div class="pbar"><i id="roomsbar"></i></div>
+      <span class="lbl" id="roomscounter" style="color:var(--dim)">0 / 0</span>
+      <button class="rst" id="roomsreset">reset</button>
+    </div>
+    <div id="roomsplan"></div>
+  </section>
+
+  <div class="note">
+    <b>المصادر الرسمية المستخدمة في الدمج:</b> eJPTv2 من <a href="https://ine.com/security/certifications/ejpt-certification" target="_blank" rel="noopener">INE</a> (مسار PTSv2 — 4 نطاقات)، CEH v13 من <a href="https://www.eccouncil.org" target="_blank" rel="noopener">EC-Council</a> (20 موديول رسمي)، و OSCP من <a href="https://www.offsec.com/courses/pen-200/" target="_blank" rel="noopener">OffSec PEN-200 (PWK v3.0)</a>. تم توحيد المواضيع المتكرّرة بين الشهادات في شابتر واحد معلّم بكل مصادره — فمثلًا «حقن SQL» شابتر واحد بيغطّي الثلاثة. <b>ملاحظة:</b> المناهج قد تُحدَّث من جهاتها، فراجع المواقع الرسمية وقت التحضير.
+  </div>
+
+  <footer>
+    <span class="glow">█</span> Merged Curriculum &nbsp;//&nbsp; eJPT · CEH · OSCP &nbsp;//&nbsp; 46 chapters <span class="glow">█</span><br>
+    <span style="opacity:.6">"One unified path. Three certifications. Master every topic."</span>
+  </footer>
+</div>
+
+<script>
+const E="ejpt",C="ceh",O="oscp";
+const DATA=[
+{ph:"PHASE 00",title:"الأساسيات والمنهجية (Foundations & Methodology)",chapters:[
+ {t:"مقدمة الأمن السيبراني والاختراق الأخلاقي",certs:[C,O],topics:["نظرة عامة على أمن المعلومات و CIA Triad","مفاهيم الاختراق والاختراق الأخلاقي","التهديدات وأنواع المهاجمين (Threat Actors)","ضوابط أمن المعلومات (Security Controls)"]},
+ {t:"القوانين والمعايير وأطر العمل",certs:[C,O],topics:["القوانين واللوائح (GDPR، قوانين الجرائم)","المعايير والأطر (NIST، ISO)","منهجيات الاختبار (PTES، OSSTMM، OWASP)"]},
+ {t:"دورة حياة اختبار الاختراق",certs:[E,O],topics:["مراحل الـ Pentest (Recon→Exploit→Post→Report)","قواعد الاشتباك (Rules of Engagement) و Scope","منهجيات التقييم (Assessment Methodologies)","الفرق بين Active و Passive"]},
+ {t:"استراتيجيات التعلّم وتدوين الملاحظات",certs:[O],topics:["نماذج التعلّم الفعّال (Spaced/Retrieval Practice)","أدوات تدوين الملاحظات وأهمية الـ Screenshots","تنظيم وثائق الاختبار"]},
+ {t:"كتابة التقارير للمختبِرين",certs:[O,C],topics:["هيكل التقرير الفني","صياغة الملخص التنفيذي (Executive Summary)","وصف النتائج والتوصيات","الملاحق والمراجع"]}
+]},
+{ph:"PHASE 01",title:"جمع المعلومات والاستطلاع (Reconnaissance)",chapters:[
+ {t:"جمع المعلومات السلبي (Passive / OSINT)",certs:[E,C,O],topics:["OSINT ومصادر المعلومات المفتوحة","WHOIS و DNS السلبي","Footprinting عبر محركات البحث والشبكات الاجتماعية","Email و Website Footprinting"]},
+ {t:"جمع المعلومات النشط (Active)",certs:[E,C,O],topics:["Netcat و Nmap للاستطلاع المبدئي","تعداد DNS, SMB, SMTP, SNMP","تقنيات Living off the Land"]}
+]},
+{ph:"PHASE 02",title:"المسح والتعداد (Scanning & Enumeration)",chapters:[
+ {t:"مسح الشبكات (Footprinting & Scanning)",certs:[E,C,O],topics:["اكتشاف المضيفين (Host Discovery)","Nmap: المسح الأساسي والمتقدّم و TCP Flags","كشف الخدمات والإصدارات (Service/Version)","كشف نظام التشغيل (OS Detection)"]},
+ {t:"التعداد (Enumeration)",certs:[E,C,O],topics:["تعداد SMB / NetBIOS","تعداد SNMP و LDAP","تعداد NFS, SMTP, FTP","تحليل وربط النتائج"]}
+]},
+{ph:"PHASE 03",title:"تقييم الثغرات (Vulnerability Assessment)",chapters:[
+ {t:"تحليل وفحص الثغرات",certs:[E,C,O],topics:["نظرية فحص الثغرات وأنواعها","الفحص بـ Nessus / OpenVAS","الفحص بـ Nmap NSE","CVE و CVSS وتقييم الخطورة والتأثير"]}
+]},
+{ph:"PHASE 04",title:"اختبار اختراق الويب (Web Application)",chapters:[
+ {t:"أساسيات ومنهجية تطبيقات الويب",certs:[E,O,C],topics:["منهجية تقييم تطبيقات الويب","OWASP Top 10","Burp Suite والـ Web Proxies","تعداد Headers/Cookies/Source و API Testing"]},
+ {t:"اختراق خوادم الويب (Web Servers)",certs:[C],topics:["هجمات وإعدادات خوادم الويب الخاطئة","تعداد خادم الويب","Web Shells"]},
+ {t:"حقن SQL (SQL Injection)",certs:[E,C,O],topics:["نظرية SQL وأنواع قواعد البيانات","الاكتشاف اليدوي (UNION / Error / Blind)","الأتمتة بـ SQLMap","تنفيذ أوامر عبر xp_cmdshell"]},
+ {t:"البرمجة العابرة للمواقع (XSS)",certs:[C,O],topics:["أنواع XSS (Reflected/Stored/DOM)","الاستغلال الأساسي","تصعيد الصلاحيات عبر XSS"]},
+ {t:"اجتياز المسارات و File Inclusion (LFI/RFI)",certs:[O,C],topics:["المسارات المطلقة والنسبية","استغلال Directory Traversal","LFI للوصول لتنفيذ كود + PHP Wrappers","هجمات RFI"]},
+ {t:"ثغرات رفع الملفات (File Upload)",certs:[O,C],topics:["تحديد ثغرات الرفع","تجاوز الفلاتر (Bypasses)","الوصول لتنفيذ كود (Web Shell)"]},
+ {t:"حقن الأوامر (Command Injection)",certs:[O,C],topics:["حقن أوامر نظام التشغيل","الوصول لتنفيذ أوامر على السيرفر"]}
+]},
+{ph:"PHASE 05",title:"الاستغلال (Exploitation)",chapters:[
+ {t:"اختراق الأنظمة والهجمات على المضيف",certs:[E,C],topics:["سلسلة ما بعد الاستغلال (Gaining Access)","System/Host-Based Attacks","تنفيذ التطبيقات والحفاظ على الوصول"]},
+ {t:"إيجاد واستخدام الاستغلالات العامة (Public Exploits)",certs:[O,E],topics:["مخاطر تشغيل الاستغلالات غير الموثوقة","exploit-db و SearchSploit و NSE","Google Dorking لاكتشاف الاستغلالات","استغلال هدف بالكامل"]},
+ {t:"تعديل وإصلاح الاستغلالات",certs:[O],topics:["نظرية Buffer Overflow عالية المستوى","الـ Cross-Compiling","تعديل استغلالات Memory Corruption","إصلاح استغلالات الويب"]},
+ {t:"إطار Metasploit",certs:[E,O,C],topics:["إعداد والتنقل في msfconsole","Auxiliary و Exploit modules","الـ Payloads (Staged/Non-staged) و Meterpreter","msfvenom و Resource Scripts"]},
+ {t:"هجمات كلمات السر والكسر (Password Attacks)",certs:[E,C,O],topics:["الهجوم على خدمات الدخول (SSH/RDP/HTTP)","أساسيات الكسر وتعديل الـ Wordlists","التعامل مع هاشات NTLM و Net-NTLMv2","Hydra / Hashcat / John"]},
+ {t:"التشفير (Cryptography)",certs:[C],topics:["التشفير المتماثل وغير المتماثل","الـ Hashing والـ PKI","تحليل الشيفرات (Cryptanalysis)","هجمات التشفير"]}
+]},
+{ph:"PHASE 06",title:"هجمات الشبكة والهندسة الاجتماعية",chapters:[
+ {t:"الهجمات المبنية على الشبكة (Network-Based)",certs:[E,C],topics:["هجمات الشبكة الداخلية","MITM و ARP Poisoning"]},
+ {t:"التنصّت (Sniffing)",certs:[C],topics:["التقاط الحزم و Wireshark","تقنيات الـ Sniffing","DHCP/MAC attacks"]},
+ {t:"اختطاف الجلسات (Session Hijacking)",certs:[C],topics:["اختطاف الجلسات على مستوى الشبكة والتطبيق","الأدوات والتقنيات"]},
+ {t:"حجب الخدمة (DoS / DDoS)",certs:[C],topics:["أنواع هجمات حجب الخدمة","تقنيات و Botnets","الاكتشاف والحماية"]},
+ {t:"الهندسة الاجتماعية (Social Engineering)",certs:[E,C],topics:["تقنيات الهندسة الاجتماعية","حملات التصيّد (Phishing)","Client Fingerprinting"]},
+ {t:"هجمات جانب العميل (Client-Side Attacks)",certs:[O],topics:["استطلاع الهدف و Fingerprinting","استغلال Microsoft Office (Macros)","إساءة استخدام Windows Library Files"]}
+]},
+{ph:"PHASE 07",title:"البرمجيات الخبيثة والتهرّب (Malware & Evasion)",chapters:[
+ {t:"تهديدات البرمجيات الخبيثة (Malware)",certs:[C],topics:["أنواع الـ Malware (Trojan/Virus/Worm/Ransomware)","تحليل البرمجيات الخبيثة","APT و Fileless Malware"]},
+ {t:"تجاوز مضادات الفيروسات (AV Evasion)",certs:[O,C],topics:["مكوّنات AV ومحركات الكشف","التهرّب اليدوي من AV","التهرّب الآلي بالأدوات"]},
+ {t:"تجاوز IDS والجدران النارية و Honeypots",certs:[C],topics:["تقنيات تجاوز IDS/IPS","تجاوز الجدران النارية","كشف وتجنّب الـ Honeypots"]}
+]},
+{ph:"PHASE 08",title:"ما بعد الاستغلال وتصعيد الصلاحيات",chapters:[
+ {t:"أساسيات ما بعد الاستغلال",certs:[E,O,C],topics:["الوعي الظرفي (Situational Awareness)","نقل الملفات بين الأنظمة","جمع البيانات والاعتمادات"]},
+ {t:"تصعيد الصلاحيات في Windows",certs:[O,C],topics:["صلاحيات وآليات التحكّم في Windows","اختطاف الخدمات (Binaries/DLLs/Unquoted Paths)","استغلال Scheduled Tasks","إساءة استخدام الـ Tokens والصلاحيات"]},
+ {t:"تصعيد الصلاحيات في Linux",certs:[O,C],topics:["التعداد اليدوي والآلي","حصاد الاعتمادات من ملفات النظام والمستخدم","استغلال cron والصلاحيات الخاطئة","SUID/Capabilities و sudo و Kernel Exploits"]}
+]},
+{ph:"PHASE 09",title:"إعادة التوجيه والتنفيق (Pivoting & Tunneling)",chapters:[
+ {t:"Port Redirection و SSH Tunneling",certs:[O],topics:["توجيه المنافذ و Socat","SSH Local/Dynamic/Remote Forwarding","التوجيه على Windows (Plink/Netsh)"]},
+ {t:"التنفيق المتقدّم (HTTP/DNS Tunneling)",certs:[O],topics:["HTTP Tunneling بـ Chisel","DNS Tunneling بـ dnscat","التهرّب من Deep Packet Inspection"]}
+]},
+{ph:"PHASE 10",title:"اختراق Active Directory",chapters:[
+ {t:"تعداد Active Directory",certs:[O],topics:["التعداد اليدوي (PowerShell/.NET)","تعداد SPNs وصلاحيات الكائنات والمشاركات","التعداد الآلي بـ SharpHound","تحليل البيانات بـ BloodHound"]},
+ {t:"الهجوم على مصادقة AD",certs:[O],topics:["مصادقة NTLM و Kerberos والاعتمادات المخزّنة","هجمات كلمات السر على AD","Kerberoasting و AS-REP Roasting","تزوير التذاكر وانتحال Domain Controller"]},
+ {t:"الحركة الجانبية والاستمرارية في AD",certs:[O,C],topics:["WMI/WinRM/PsExec/DCOM للحركة الجانبية","Pass-the-Hash و Overpass-the-Hash","Golden Tickets للاستمرارية","استغلال Shadow Copies"]}
+]},
+{ph:"PHASE 11",title:"تقنيات وأهداف متخصّصة (CEH Breadth)",chapters:[
+ {t:"اختراق الشبكات اللاسلكية (Wireless)",certs:[C],topics:["تشفير WEP/WPA/WPA2 وهجماته","أدوات اختراق Wi-Fi","حماية الشبكات اللاسلكية"]},
+ {t:"اختراق منصّات الموبايل (Mobile)",certs:[C],topics:["نواقل هجوم Android و iOS","أمن تطبيقات الموبايل","إدارة الأجهزة (MDM)"]},
+ {t:"اختراق IoT و OT",certs:[C],topics:["تهديدات وثغرات IoT","أمن أنظمة OT/SCADA","منهجية الاختراق"]},
+ {t:"الحوسبة السحابية (Cloud)",certs:[C,O],topics:["مفاهيم وأنواع الـ Cloud","تهديدات وثغرات السحابة","أساسيات اختبار البيئات السحابية"]}
+]},
+{ph:"PHASE 12",title:"التطبيق النهائي والامتحان (Capstone & Exam)",chapters:[
+ {t:"تجميع القطع (Full Engagement)",certs:[O],topics:["تعداد الشبكة العامة والوصول الأولي","السلسلة: Web → Internal → AD → Domain Controller","التصيّد للوصول الداخلي و Kerberoasting و Relay","رفع الصلاحيات والوصول لوحدة التحكّم بالنطاق"]},
+ {t:"معامل التحدّي والامتحان (Challenge Labs & Exam)",certs:[O,E,C],topics:["منهجية حل البوكسات الكاملة","إدارة وقت الامتحان العملي","مفهوم الـ Dependency و Decoy Machines","عقلية Try Harder والتحضير النهائي"]}
+]}
+];
+
+const STORE="merged_syllabus_chapters_v1";
+let state={};try{const r=localStorage.getItem(STORE);if(r)state=JSON.parse(r);}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+const TAGNAME={ejpt:"eJPT",ceh:"CEH",oscp:"OSCP"};
+let total=0,N=0;
+const plan=document.getElementById('plan');
+DATA.forEach((ph,pi)=>{
+  const sec=document.createElement('section');sec.className='phase';sec.id='ph'+pi;
+  let chs="";
+  ph.chapters.forEach((c)=>{N++;total++;const idx=N;const k='c'+idx;const d=state[k]?'done':'';
+    const tagsH=c.certs.map(ct=>`<span class="tag ${ct}">${TAGNAME[ct]}</span>`).join('');
+    const topsH=c.topics.map(t=>`<li>${t}</li>`).join('');
+    const num=String(idx).padStart(2,'0');
+    chs+=`<div class="chap ${d}" data-key="${k}" data-certs="${c.certs.join(',')}">
+      <div class="chead"><span class="cbx" data-cbx></span><span class="cno">CH${num}</span><span class="ctitle">${c.t}</span><span class="tags">${tagsH}</span><span class="chev">▶</span></div>
+      <div class="cbody"><ul>${topsH}</ul></div></div>`;
+  });
+  sec.innerHTML=`<div class="phead"><span class="pbadge">${ph.ph}</span><h2>${ph.title}</h2></div>${chs}`;
+  plan.appendChild(sec);
+});
+
+document.querySelectorAll('.chead').forEach(h=>h.addEventListener('click',e=>{
+  if(e.target.hasAttribute('data-cbx')){const chap=h.parentElement,k=chap.getAttribute('data-key');
+    if(state[k]){delete state[k];chap.classList.remove('done');}else{state[k]=1;chap.classList.add('done');}save();upd();return;}
+  h.parentElement.classList.toggle('open');
+}));
+function upd(){const done=Object.keys(state).filter(k=>state[k]).length,pct=total?Math.round(done/total*100):0;
+  document.getElementById('globalbar').style.width=pct+'%';document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('counter').textContent=done+'/'+total;}
+upd();
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('إعادة تعيين كل التقدّم؟')){state={};save();document.querySelectorAll('.chap.done').forEach(e=>e.classList.remove('done'));upd();}});
+
+const filts=document.querySelectorAll('.filt');
+filts.forEach(f=>f.addEventListener('click',()=>{
+  filts.forEach(x=>x.classList.remove('on'));f.classList.add('on');
+  const v=f.getAttribute('data-f');let shown=0;
+  document.querySelectorAll('.chap').forEach(ch=>{
+    const cs=ch.getAttribute('data-certs').split(',');
+    if(v==='all'||cs.includes(v)){ch.classList.remove('dim');shown++;}else{ch.classList.add('dim');}
+  });
+  document.getElementById('filtcount').textContent=shown;
+  document.querySelectorAll('.phase').forEach(p=>{const any=[...p.querySelectorAll('.chap')].some(c=>!c.classList.contains('dim'));p.style.display=any?'':'none';});
+}));
+</script>
+<script>
+(function(){
+const THM="https://tryhackme.com/room/";
+// [slug, name, difficulty, free(1)/premium(0)]
+const CATS=[
+{ic:"🚀",t:"الأساسيات والبداية",r:[
+ ["tutorial","Tutorial","easy",1],["introtooffensivesecurity","Intro to Offensive Security","easy",1],["offensivesecurityintro","Offensive Security Intro","easy",1],["startingoutincybersec","Starting Out In Cyber Sec","easy",1],["pentestingfundamentals","Pentesting Fundamentals","easy",1],["principlesofsecurity","Principles of Security","info",0],["hackermethodology","The Hacker Methodology","easy",1],["searchskills","Search Skills","easy",1]]},
+{ic:"🐧",t:"أساسيات لينكس وويندوز",r:[
+ ["linuxfundamentalspart1","Linux Fundamentals Part 1","info",1],["linuxfundamentalspart2","Linux Fundamentals Part 2","info",0],["linuxfundamentalspart3","Linux Fundamentals Part 3","info",0],["linuxshells","Linux Shells","easy",0],["windowsfundamentals1xbx","Windows Fundamentals 1","info",0],["windowsfundamentals2x0x","Windows Fundamentals 2","info",1],["windowsfundamentals3xzx","Windows Fundamentals 3","info",1],["windowscommandline","Windows Command Line","easy",1],["windowspowershell","Windows PowerShell","easy",0]]},
+{ic:"💻",t:"البرمجة والسكريبتنج",r:[
+ ["pythonbasics","Python Basics","easy",1],["bashscripting","Bash Scripting","easy",1],["sqlfundamentals","SQL Fundamentals","easy",0],["javascriptessentials","JavaScript Essentials","easy",0],["pythonforcybersecurity","Python for Pentesters","easy",0],["powershellforpentesters","PowerShell for Pentesters","medium",0]]},
+{ic:"🌐",t:"الشبكات",r:[
+ ["whatisnetworking","What is Networking?","info",1],["introtolan","Intro to LAN","info",0],["osimodelzi","OSI Model","info",0],["packetsframes","Packets & Frames","info",0],["extendingyournetwork","Extending Your Network","info",0],["introtonetworking","Introductory Networking","easy",1],["networkingconcepts","Networking Concepts","easy",1],["networkingessentials","Networking Essentials","easy",0],["networkingcoreprotocols","Networking Core Protocols","easy",0],["networkingsecureprotocols","Networking Secure Protocols","easy",1],["networkservices","Network Services","easy",1],["networkservices2","Network Services 2","easy",0],["tcpdump","Tcpdump: The Basics","easy",0]]},
+{ic:"🕸️",t:"أساسيات الويب",r:[
+ ["howwebsiteswork","How Websites Work","easy",1],["httpindetail","HTTP in Detail","easy",1],["dnsindetail","DNS in Detail","easy",1],["puttingitalltogether","Putting it all together","easy",1],["webapplicationbasics","Web Application Basics","easy",1],["walkinganapplication","Walking An Application","easy",0],["websecurityessentials","Web Security Essentials","easy",1],["introwebapplicationsecurity","Web Application Security","easy",1]]},
+{ic:"🔎",t:"الاستطلاع و OSINT",r:[
+ ["passiverecon","Passive Reconnaissance","easy",1],["activerecon","Active Reconnaissance","easy",1],["redteamrecon","Red Team Recon","easy",0],["ohsint","OhSINT","easy",1],["googledorking","Google Dorking","easy",1],["shodan","Shodan.io","easy",1],["sakura","Sakura Room","easy",1],["searchlightosint","Searchlight - IMINT","easy",1],["subdomainenumeration","Subdomain Enumeration","easy",0],["contentdiscovery","Content Discovery","easy",0],["introtoresearch","Introductory Researching","easy",1]]},
+{ic:"📡",t:"المسح والتعداد (Scanning)",r:[
+ ["furthernmap","Nmap","easy",1],["nmap","Nmap: The Basics","easy",0],["nmap01","Nmap Live Host Discovery","medium",1],["nmap02","Nmap Basic Port Scans","easy",0],["nmap03","Nmap Advanced Port Scans","medium",0],["nmap04","Nmap Post Port Scans","medium",0],["rustscan","RustScan","easy",1],["ffuf","ffuf","easy",1],["gobusterthebasics","Gobuster: The Basics","easy",0],["enumerationpe","Enumeration","easy",0]]},
+{ic:"🐛",t:"تقييم الثغرات",r:[
+ ["vulnerabilities101","Vulnerabilities 101","easy",1],["exploitingavulnerabilityv2","Exploit Vulnerabilities","easy",0],["vulnerabilitycapstone","Vulnerability Capstone","easy",0],["rpnessusredux","Nessus","easy",1],["openvas","OpenVAS","easy",1],["vulnerabilityscanneroverview","Vulnerability Scanner Overview","easy",0],["attackerkb","AttackerKB","easy",1]]},
+{ic:"🧰",t:"أدوات الويب (Burp Suite)",r:[
+ ["burpsuitebasics","Burp Suite: The Basics","info",0],["burpsuiterepeater","Burp Suite: Repeater","info",1],["burpsuiteintruder","Burp Suite: Intruder","medium",0],["burpsuiteom","Burp Suite: Other Modules","easy",0],["burpsuiteextensions","Burp Suite: Extensions","easy",0],["learnowaspzap","Introduction to OWASP ZAP","easy",1]]},
+{ic:"💉",t:"هجمات الويب",r:[
+ ["owasptop10","OWASP Top 10","easy",1],["owasptop102021","OWASP Top 10 - 2021","easy",1],["sqlinjectionlm","SQL Injection","medium",1],["sqlilab","SQL Injection Lab","easy",1],["sqlmap","SQLMAP","easy",1],["advancedsqlinjection","Advanced SQL Injection","medium",1],["xss","Intro to Cross-site Scripting","easy",0],["axss","XSS","easy",1],["csrfV2","CSRF","medium",1],["ssrfqi","Intro to SSRF","easy",0],["ssrfhr","SSRF","medium",1],["oscommandinjection","Command Injection","easy",0],["fileinc","File Inclusion","medium",0],["filepathtraversal","File Inclusion, Path Traversal","medium",0],["idor","IDOR","easy",0],["authenticationbypass","Authentication Bypass","easy",0],["learnssti","SSTI","medium",1],["serversidetemplateinjection","Server-side Template Injection","medium",0],["uploadvulns","Upload Vulnerabilities","easy",0],["owaspbrokenaccesscontrol","OWASP Broken Access Control","easy",1],["jwtsecurity","JWT Security","easy",0],["oauthvulnerabilities","OAuth Vulnerabilities","medium",0],["insecuredeserialisation","Insecure Deserialisation","medium",1],["xxeinjection","XXE Injection","medium",0],["dombasedattacks","DOM-Based Attacks","easy",0],["prototypepollution","Prototype Pollution","medium",0],["httprequestsmuggling","HTTP Request Smuggling","easy",1],["ldapinjection","LDAP Injection","easy",0],["nosqlinjectiontutorial","NoSQL injection Basics","easy",1],["introtographqlhacking","Intro to GraphQL Hacking","easy",0],["raceconditionsattacks","Race Conditions","medium",0]]},
+{ic:"🔑",t:"كسر كلمات السر",r:[
+ ["crackthehash","Crack the hash","easy",1],["crackthehashlevel2","Crack The Hash Level 2","medium",1],["hydra","Hydra","easy",1],["johntheripperbasics","John the Ripper: The Basics","easy",0],["passwordattacks","Password Attacks","hard",0],["bruteforceheroes","Brute Force Heroes","easy",1],["enumerationbruteforce","Enumeration & Brute Force","easy",1]]},
+{ic:"🔐",t:"التشفير (Cryptography)",r:[
+ ["encryptioncrypto101","Encryption - Crypto 101","medium",1],["hashingcrypto101","Hashing - Crypto 101","medium",0],["cryptographybasics","Cryptography Basics","easy",1],["hashingbasics","Hashing Basics","easy",0],["publickeycrypto","Public Key Cryptography Basics","easy",0],["cryptographyfordummies","Cryptography for Dummies","easy",1],["breakrsa","Breaking RSA","medium",1],["paddingoracles","Padding Oracles","medium",1]]},
+{ic:"🎯",t:"Metasploit و Shells",r:[
+ ["metasploitintro","Metasploit: Introduction","easy",1],["metasploitexploitation","Metasploit: Exploitation","easy",0],["meterpreter","Metasploit: Meterpreter","easy",0],["introtoshells","What the Shell?","easy",0],["shellsoverview","Shells Overview","easy",0],["intropocscripting","Intro PoC Scripting","easy",1]]},
+{ic:"💥",t:"Buffer Overflow والاستغلال الثنائي",r:[
+ ["bufferoverflowprep","Buffer Overflow Prep","easy",1],["brainpan","Brainpan 1","hard",1],["gatekeeper","Gatekeeper","medium",1],["introtopwntools","Intro To Pwntools","easy",1],["ret2libc","ret2libc","medium",1],["pwn101","PWN101","medium",1],["bof1","Buffer Overflows","easy",0]]},
+{ic:"🐧",t:"تصعيد صلاحيات — Linux",r:[
+ ["linprivesc","Linux Privilege Escalation","medium",1],["linuxprivescarena","Linux PrivEsc Arena","medium",1],["commonlinuxprivesc","Common Linux Privesc","easy",0]]},
+{ic:"🪟",t:"تصعيد صلاحيات — Windows",r:[
+ ["windows10privesc","Windows PrivEsc","medium",1],["windowsprivescarena","Windows PrivEsc Arena","medium",1],["windowsprivesc20","Windows Privilege Escalation","medium",0]]},
+{ic:"🏢",t:"Active Directory",r:[
+ ["winadbasics","Active Directory Basics","easy",1],["attacktivedirectory","Attacktive Directory","medium",1],["breachingad","Breaching Active Directory","medium",1],["adenumeration","Enumerating Active Directory","medium",1],["exploitingad","Exploiting Active Directory","medium",0],["persistingad","Persisting Active Directory","medium",0],["lateralmovementandpivoting","Lateral Movement and Pivoting","easy",1],["postexploit","Post-Exploitation Basics","easy",1],["attackingkerberos","Attacking Kerberos","easy",0],["adbasicenumeration","AD: Basic Enumeration","easy",1],["credharvesting","Credentials Harvesting","medium",0]]},
+{ic:"🥷",t:"Red Team والتهرّب (Evasion)",r:[
+ ["redteamfundamentals","Red Team Fundamentals","easy",1],["redteamengagements","Red Team Engagements","easy",1],["opsec","Red Team OPSEC","medium",1],["redteamthreatintel","Red Team Threat Intel","medium",1],["weaponization","Weaponization","medium",0],["introtoc2","Intro to C2","medium",0],["introtoav","Introduction to Antivirus","easy",1],["avevasionshellcode","AV Evasion: Shellcode","medium",0],["signatureevasion","Signature Evasion","medium",0],["obfuscationprinciples","Obfuscation Principles","medium",0],["bypassinguac","Bypassing UAC","medium",1],["runtimedetectionevasion","Runtime Detection Evasion","hard",0],["abusingwindowsinternals","Abusing Windows Internals","hard",0],["livingofftheland","Living Off the Land","medium",0],["windowslocalpersistence","Windows Local Persistence","medium",0],["dataxexfilt","Data Exfiltration","hard",0],["redteamfirewalls","Firewalls","medium",0]]},
+{ic:"🎣",t:"التصيّد والهندسة الاجتماعية",r:[
+ ["phishingyl","Phishing","medium",0],["phishinghiddeneye","Phishing: HiddenEye","easy",1],["phishingemails1tryoe","Phishing Analysis Fundamentals","easy",1],["phishingemails2rytmuv","Phishing Emails in Action","easy",1],["phishingemails3tryoe","Phishing Analysis Tools","easy",0],["mrphisher","Mr. Phisher","easy",0]]},
+{ic:"🦠",t:"تحليل البرمجيات الخبيثة و RE",r:[
+ ["malmalintroductory","MAL: Malware Introductory","easy",1],["intromalwareanalysis","Intro to Malware Analysis","medium",0],["basicmalwarere","Basic Malware RE","medium",1],["reverselfiles","Reversing ELF","easy",1],["windowsreversingintro","Windows Reversing Intro","medium",1],["win64assembly","Windows x64 Assembly","medium",1],["staticanalysis1","Basic Static Analysis","medium",0]]},
+{ic:"🪟",t:"بوكسات Windows (CTF)",r:[
+ ["blue","Blue","easy",1],["ice","Ice","easy",1],["blaster","Blaster","easy",1],["steelmountain","Steel Mountain","easy",0],["alfred","Alfred","easy",0],["hackpark","HackPark","medium",0],["corp","Corp","easy",0],["anthem","Anthem","easy",1],["atlas","Atlas","easy",1],["blueprint","Blueprint","easy",1]]},
+{ic:"🐧",t:"بوكسات Linux (CTF)",r:[
+ ["picklerick","Pickle Rick","easy",1],["rrootme","RootMe","easy",1],["gamezone","Game Zone","easy",0],["dailybugle","Daily Bugle","hard",1],["kenobi","Kenobi","easy",1],["skynet","Skynet","easy",0],["overpass","Overpass","easy",1],["overpass2hacked","Overpass 2 - Hacked","easy",1],["mrrobot","Mr Robot CTF","medium",1],["easyctf","Simple CTF","easy",1],["cowboyhacker","Bounty Hacker","easy",1],["basicpentestingjt","Basic Pentesting","easy",1],["vulnversity","Vulnversity","easy",1],["ignite","Ignite","easy",1],["ide","IDE","easy",1],["lazyadmin","LazyAdmin","easy",1],["agentsudoctf","Agent Sudo","easy",1],["brooklynninenine","Brooklyn Nine Nine","easy",1],["bruteit","Brute It","easy",1],["tomghost","tomghost","easy",1],["wgelctf","Wgel CTF","easy",1],["thecodcaper","The Cod Caper","easy",1],["chillhack","Chill Hack","easy",1],["silverplatter","Silver Platter","easy",1],["soupedecode01","Soupedecode 01","easy",1]]},
+{ic:"🧭",t:"أطر العمل والمنهجيات",r:[
+ ["mitre","MITRE","medium",0],["cyberkillchain","Cyber Kill Chain","medium",1],["unifiedkillchain","Unified Kill Chain","easy",1],["pyramidofpainax","Pyramid Of Pain","easy",1]]},
+{ic:"🛡️",t:"الأمن الدفاعي — مقدمات (Blue)",r:[
+ ["defensivesecurityintro","Defensive Security Intro","easy",1],["defensivesecurity","Intro to Defensive Security","easy",1],["securityawarenessintro","Security Awareness","info",1],["commonattacks","Common Attacks","easy",1],["introtoendpointsecurity","Intro to Endpoint Security","easy",1],["socfundamentals","SOC Fundamentals","easy",1],["socroleinblueteam","SOC Role in Blue Team","easy",1],["jrsecanalystintrouxo","Junior Security Analyst Intro","easy",1],["securityoperations","Security Operations","easy",0],["securityengineerintro","Security Engineer Intro","easy",1],["careersincyber","Careers in Cyber","info",1],["introductoryroomdfirmodule","DFIR: An Introduction","easy",1],["trafficanalysisessentials","Traffic Analysis Essentials","easy",1],["operatingsystemsecurity","Operating System Security","easy",0],["socl1alerttriage","SOC L1 Alert Triage","easy",1],["socl1alertreporting","SOC L1 Alert Reporting","easy",1]]},
+{ic:"📊",t:"SIEM و Splunk",r:[
+ ["introtosiem","Introduction to SIEM","easy",1],["splunk101","Splunk: Basics","easy",0],["splunkexploringspl","Splunk: Exploring SPL","medium",1],["splunkdashboardsandreports","Splunk: Dashboards and Reports","easy",0],["splunkdatamanipulation","Splunk: Data Manipulation","medium",0],["splunklab","Splunk: Setting up a SOC Lab","medium",0],["splunk201","Incident handling with Splunk","medium",0],["investigatingwithsplunk","Investigating with Splunk","medium",0],["benign","Benign","medium",0],["contiransomwarehgh","Conti","medium",1],["newhireoldartifacts","New Hire Old Artifacts","medium",0],["posheclipse","PS Eclipse","medium",0],["fixit","Fixit","medium",0],["logsfundamentals","Logs Fundamentals","easy",0],["introtologs","Intro to Logs","easy",1],["introtologanalysis","Intro to Log Analysis","easy",1],["loganalysiswithsiem","Log Analysis with SIEM","medium",0]]},
+{ic:"📈",t:"ELK / Elastic",r:[
+ ["investigatingwithelk101","Investigating with ELK 101","medium",0],["itsybitsy","ItsyBitsy","medium",0],["servidae","Servidae: Log Analysis in ELK","easy",1],["advancedelkqueries","Advanced ELK Queries","easy",0],["logstash","Logstash: Data Processing Unit","medium",0],["slingshot","Slingshot","easy",0],["alerttriagewithelastic","Alert Triage With Elastic","medium",0]]},
+{ic:"🔍",t:"تحليل حركة الشبكة (Wireshark/Zeek/Snort)",r:[
+ ["wiresharkthebasics","Wireshark: The Basics","easy",0],["wiresharkpacketoperations","Wireshark: Packet Operations","easy",0],["wiresharktrafficanalysis","Wireshark: Traffic Analysis","medium",0],["wireshark","Wireshark 101","easy",0],["tsharkthebasics","TShark: The Basics","easy",0],["tshark","TShark","medium",1],["tsharkcliwiresharkfeatures","TShark: CLI Wireshark Features","medium",0],["networkminer","NetworkMiner","easy",0],["zeekbro","Zeek","medium",0],["zeekbroexercises","Zeek Exercises","medium",0],["brim","Brim","medium",0],["c2carnage","Carnage","medium",1],["snort","Snort","medium",1],["snortchallenges1","Snort Challenge - The Basics","medium",0],["snortchallenges2","Snort Challenge - Live Attacks","medium",0],["networktrafficbasics","Network Traffic Basics","easy",1]]},
+{ic:"🧬",t:"التحقيق الجنائي — Windows (DFIR)",r:[
+ ["introdigitalforensics","Intro to Digital Forensics","easy",1],["digitalforensicsfundamentals","Digital Forensics Fundamentals","easy",0],["btwindowsinternals","Core Windows Processes","easy",0],["windowsforensics1","Windows Forensics 1","medium",1],["windowsforensics2","Windows Forensics 2","medium",0],["btautopsye0","Autopsy","easy",0],["kape","KAPE","medium",1],["registry4n6","Secret Recipe (Registry)","medium",0],["expregistryforensics","Expediting Registry Analysis","medium",1],["unattended","Unattended","medium",1],["windowsuseractivity","Windows User Activity Analysis","medium",0],["windowsuseraccountforensics","Windows User Account Forensics","easy",0],["windowsapplications","Windows Applications Forensics","medium",0],["registrypersistencedetection","Registry Persistence Detection","easy",1]]},
+{ic:"🧠",t:"الذاكرة و Linux Forensics",r:[
+ ["memoryforensics","Memory Forensics","easy",1],["volatility","Volatility","medium",0],["volatilityessentials","Volatility Essentials","medium",1],["linuxforensics","Linux Forensics","medium",0],["linuxserverforensics","Linux Server Forensics","medium",1],["disgruntled","Disgruntled","easy",0],["btredlinejoxr3d","Redline","medium",1],["linuxfilesystemanalysis","Linux File System Analysis","easy",1],["memoryanalysisintroduction","Memory Analysis Introduction","easy",1],["caseb4dm755","Digital Forensics Case B4DM755","easy",1]]},
+{ic:"🦠",t:"تحليل البرمجيات الخبيثة — متقدّم",r:[
+ ["malremnuxv2","MAL: REMnux - The Redux","easy",0],["malstrings","MAL: Strings","easy",0],["malresearching","MAL: Researching","easy",1],["historyofmalware","History of Malware","info",1],["basicdynamicanalysis","Basic Dynamic Analysis","medium",0],["advancedstaticanalysis","Advanced Static Analysis","medium",0],["advanceddynamicanalysis","Dynamic Analysis: Debugging","medium",0],["antireverseengineering","Anti-Reverse Engineering","medium",0],["dissectingpeheaders","Dissecting PE Headers","medium",1],["x86assemblycrashcourse","x86 Assembly Crash Course","medium",0],["x8664arch","x86 Architecture Overview","easy",1],["maldoc","MalDoc: Static Analysis","medium",0],["malwareclassification","Malware Classification","easy",1],["capabasics","CAPA: The Basics","easy",0],["remnuxgettingstarted","REMnux: Getting Started","easy",0],["flarevmarsenaloftools","FlareVM: Arsenal of Tools","easy",0]]},
+{ic:"🎯",t:"استخبارات التهديد (CTI)",r:[
+ ["cyberthreatintel","Intro to Cyber Threat Intel","easy",1],["threatinteltools","Threat Intelligence Tools","easy",1],["yara","Yara","easy",0],["opencti","OpenCTI","medium",0],["misp","MISP","medium",0],["diamondmodelrmuwwg42","Diamond Model","easy",0],["trooper","Trooper","easy",0],["fridayovertime","Friday Overtime","medium",0],["threatintelligenceforsoc","Threat Intelligence for SOC","medium",1],["threatmodelling","Threat Modelling","medium",0],["sigma","Sigma","medium",0],["tacticaldetection","Tactical Detection","medium",0],["introtodetectionengineering","Intro to Detection Engineering","easy",1]]},
+{ic:"🚨",t:"الاستجابة للحوادث (IR)",r:[
+ ["introtoirandim","Intro to IR and IM","easy",1],["incidentresponsefundamentals","Incident Response Fundamentals","easy",0],["incidentresponseprocess","Incident Response Process","medium",1],["preparation","Preparation","medium",1],["identificationandscoping","Identification & Scoping","medium",1],["eradicationandremediation","Eradication & Remediation","easy",0],["lessonslearned","Lessons Learned","easy",0],["becomingafirstresponder","Becoming a First Responder","info",0],["cybercrisismanagement","Cyber Crisis Management","easy",0],["irplaybooks","IR Playbooks","easy",1],["dfirprocesslegalconsiderations","Legal Considerations in DFIR","medium",1]]},
+{ic:"🕵️",t:"صيد التهديدات و Purple Team",r:[
+ ["introductiontothreathunting","Threat Hunting: Introduction","easy",1],["threathuntingfoothold","Threat Hunting: Foothold","medium",1],["threathuntingpivoting","Threat Hunting: Pivoting","medium",0],["threathuntingendgame","Threat Hunting: Endgame","medium",0],["threathuntingwithyara","Threat Hunting With YARA","easy",1],["summit","Summit","easy",0],["paymentcollectors","Hunt Me I: Payment Collectors","medium",0],["typosquatters","Hunt Me II: Typo Squatters","medium",0],["atomicredteam","Atomic Red Team","medium",0],["caldera","CALDERA","hard",0],["threatemulationintro","Intro to Threat Emulation","medium",1],["baselineanomalies","Baselines and Anomalies","medium",0]]},
+{ic:"🔐",t:"هندسة الأمن (Security Engineer)",r:[
+ ["securityprinciples","Security Principles","easy",1],["iaaaidm","Identity and Access Management","easy",1],["cryptographyintro","Introduction to Cryptography","medium",1],["publickeyinfrastructure","Public Key Infrastructure","medium",0],["networksecurityprotocols","Network Security Protocols","medium",0],["introtosecurityarchitecture","Secure Network Architecture","medium",1],["seriskmanagement","Risk Management","easy",0],["vulnerabilitymanagementkj","Vulnerability Management","medium",0],["auditingandmonitoringse","Auditing and Monitoring","easy",0],["loggingforaccountability","Logging for Accountability","easy",0],["cybergovernanceregulation","Governance & Regulation","easy",1],["iso27001","ISO27001","easy",1]]},
+{ic:"🧱",t:"التحصين (Hardening)",r:[
+ ["microsoftwindowshardening","Microsoft Windows Hardening","easy",0],["linuxsystemhardening","Linux System Hardening","medium",0],["activedirectoryhardening","Active Directory Hardening","medium",1],["networkdevicehardening","Network Device Hardening","medium",0],["hardeningbasicspart1","Hardening Basics Part 1","easy",0],["hardeningbasicspart2","Hardening Basics Part 2","easy",0],["bppenguin","Bulletproof Penguin","easy",0]]},
+{ic:"⚙️",t:"DevSecOps",r:[
+ ["introductiontodevsecops","Introduction to DevSecOps","medium",1],["sdlc","SDLC","easy",1],["securesdlc","SSDLC","medium",1],["introtopipelineautomation","Intro to Pipeline Automation","easy",1],["dependencymanagement","Dependency Management","easy",0],["sast","SAST","medium",0],["dastzap","DAST","medium",0],["sourcecodesecurity","Source Code Security","medium",0],["cicdandbuildsecurity","CI/CD and Build Security","medium",0],["snykopensource","Snyk Open Source","easy",1],["snykcode","Snyk Code","easy",0]]},
+{ic:"☁️",t:"السحابة والحاويات (Cloud & Containers)",r:[
+ ["introtocontainerisation","Intro to Containerisation","easy",1],["introtodockerk8pdqk","Intro to Docker","easy",1],["introtok8s","Intro to Kubernetes","easy",0],["containervulnerabilitiesDG","Container Vulnerabilities","easy",0],["containerhardening","Container Hardening","easy",0],["clusterhardening","Cluster Hardening","medium",1],["k8sbestsecuritypractices","K8s Best Security Practices","medium",1],["k8sruntimesecurity","K8s Runtime Security","medium",1],["introductiontocloudsecurityc6","Intro to Cloud Security","easy",0],["introtoiac","Intro to IaC","easy",1],["onpremisesiac","On-Premises IaC","medium",0],["cloudbasediac","Cloud-based IaC","medium",0],["virtualizationandcontainers","Virtualization and Containers","easy",0],["securegitops","Secure GitOps","easy",0],["hypervisorinternals","Hypervisor Internals","easy",1],["hostedhypervisors","Hosted Hypervisors","easy",1]]},
+{ic:"🌐",t:"أمن الشبكات والـ IDS",r:[
+ ["intronetworksecurity","Network Security","easy",0],["idsfundamentals","IDS Fundamentals","easy",0],["firewallfundamentals","Firewall Fundamentals","easy",0],["idsevasion","Intrusion Detection","medium",1],["layer2","L2 MAC Flooding & ARP Spoofing","easy",1],["protocolsandservers","Protocols and Servers","easy",0],["protocolsandservers2","Protocols and Servers 2","medium",0],["netsecchallenge","Net Sec Challenge","medium",0],["redteamnetsec","Network Security Solutions","medium",0],["dnsmanipulation","DNS Manipulation","easy",1],["networksecurityessentials","Network Security Essentials","easy",1]]},
+{ic:"🧪",t:"ثغرات و CVE حديثة (CVE Labs)",r:[
+ ["solar","Solar, exploiting log4j","medium",1],["spring4shell","Spring4Shell CVE-2022-22965","info",1],["follinamsdt","Follina MSDT","medium",1],["printnightmarehpzqlp8","PrintNightmare","medium",1],["polkit","Polkit CVE-2021-3560","info",1],["pwnkit","Pwnkit CVE-2021-4034","info",1],["dirtypipe","Dirty Pipe CVE-2022-0847","info",1],["overlayfs","OverlayFS CVE-2021-3493","info",1],["looneytunables","Looney Tunables","medium",1],["sudovulnssamedit","Baron Samedit","info",1],["cve202141773","CVE-2021-41773/42013","info",1],["monikerlink","Moniker Link CVE-2024-21413","easy",1],["outlookntlmleak","Outlook NTLM Leak","easy",1],["gitlabcve20237028","GitLab CVE-2023-7028","medium",1],["confluence202322515","Confluence CVE-2023-22515","easy",1],["cve202226134","Atlassian CVE-2022-26134","easy",1],["papercut","PaperCut CVE-2023-27350","info",1],["nextjscve202529927","Next.js CVE-2025-29927","easy",1],["roundcubecve202549113","Roundcube CVE-2025-49113","easy",1],["bypassreallysimplesecurity","Bypass Really Simple Security","easy",1],["localpotato","LocalPotato","medium",1],["cve202226923","CVE-2022-26923 (AD CS)","easy",1],["zer0logon","Zero Logon","hard",0]]},
+{ic:"🤖",t:"أمن الذكاء الاصطناعي (AI/ML)",r:[
+ ["aimlsecuritythreats","AI/ML Security Threats","easy",0],["inputmanipulationpromptinjection","Input Manipulation & Prompt Injection","easy",1],["idadversarialattacks","Detecting Adversarial Attacks","medium",0],["defadversarialattacks","Defending Adversarial Attacks","medium",0],["aiforensics","AI Forensics","medium",0],["oracle9","Oracle 9","easy",1],["hfb1evilgpt","Evil-GPT","easy",0],["hfb1evilgptv2","Evil-GPT v2","easy",0],["containment","ContAInment","medium",0]]},
+{ic:"📱",t:"الموبايل والـ IoT/OT",r:[
+ ["androidhacking101","Android Hacking 101","medium",1],["androidmalwareanalysis","Android Malware Analysis","easy",1],["androidanalysis","Android Analysis","easy",0],["mma","Mobile Malware Analysis","easy",1],["iosforensics","iOS Forensics","easy",0],["iosanalysis","iOS Analysis","easy",1],["iotintro","Intro to IoT Pentesting","easy",1],["printerhacking101","Printer Hacking 101","easy",1],["attackingics1","Attacking ICS Plant #1","easy",1],["attackingics2","Attacking ICS Plant #2","medium",1],["rfirmware","Dumping Router Firmware","medium",1]]},
+{ic:"🪟",t:"ويندوز متقدّم — Internals & Detection",r:[
+ ["windowsinternals","Windows Internals","medium",0],["windowsapi","Introduction to Windows API","easy",1],["monitoringevasion","Evading Logging and Monitoring","medium",0],["windowsthreatdetection1","Windows Threat Detection 1","medium",1],["windowsthreatdetection2","Windows Threat Detection 2","medium",0],["windowsthreatdetection3","Windows Threat Detection 3","medium",0],["windowsloggingforsoc","Windows Logging for SOC","easy",1],["livingoffthelandattacks","Living Off the Land Attacks","easy",0],["introductiontoedrs","Introduction to EDR","easy",1],["detectingwebshells","Detecting Web Shells","easy",0]]},
+{ic:"🧩",t:"بوكسات وتحديات إضافية (More CTF)",r:[
+ ["goldeneye","GoldenEye","medium",1],["ultratech1","UltraTech","medium",1],["bsidesgtlibrary","Library","easy",1],["bsidesgtthompson","Thompson","easy",1],["bsidesgtanonforce","Anonforce","easy",1],["jokerctf","HA Joker CTF","medium",1],["yearoftherabbit","Year of the Rabbit","easy",1],["dogcat","dogcat","medium",1],["wonderland","Wonderland","medium",1],["lookingglass","Looking Glass","medium",1],["gamingserver","GamingServer","easy",1],["mustacchio","Mustacchio","easy",1],["startup","Startup","easy",1],["archangel","Archangel","easy",1],["cmess","CMesS","medium",1],["watcher","Watcher","medium",1],["cyborgt8","Cyborg","easy",1],["madeyescastle","Madeye's Castle","medium",1],["colddboxeasy","ColddBox: Easy","easy",1],["chocolatefactory","Chocolate Factory","easy",1],["source","Source","easy",1],["jpgchat","JPGChat","easy",1],["teamcw","Team","easy",1],["wekorra","Wekor","medium",1],["badbyte","Badbyte","easy",1],["h4cked","h4cked","easy",1],["lianyu","Lian_Yu","easy",1],["yotf","Year of the Fox","hard",1],["road","Road","medium",1],["cooctusadventures","Cooctus Stories","medium",1],["annie","Annie","medium",1],["kitty","Kitty","medium",1],["airplane","Airplane","medium",1],["publisher","Publisher","easy",1],["pyrat","Pyrat","easy",1],["billing","Billing","easy",1],["robots","Robots","medium",1],["opacity","Opacity","easy",1],["valleype","Valley","easy",1],["creative","Creative","easy",1],["mkingdom","mKingdom","easy",1],["whiterose","Whiterose","easy",1],["thelondonbridge","The London Bridge","medium",1],["backtrack","Backtrack","medium",1],["rabbitstore","Rabbit Store","medium",1],["hijack","Hijack","easy",1],["expose","Expose","easy",0],["smol","Smol","medium",1],["brooklynninenine","Brooklyn Nine Nine","easy",1]]}
+];
+
+const RSTORE="merged_rooms_v1";
+let rs={};try{const x=localStorage.getItem(RSTORE);if(x)rs=JSON.parse(x);}catch(e){}
+function rsave(){try{localStorage.setItem(RSTORE,JSON.stringify(rs));}catch(e){}}
+let rtotal=0;
+const host=document.getElementById('roomsplan');
+CATS.forEach((c,ci)=>{
+  let items="";
+  c.r.forEach((rm,ri)=>{rtotal++;const k='r'+ci+'_'+ri;const dn=rs[k]?'done':'';
+    const fb=rm[3]?'<span class="fb free">FREE</span>':'<span class="fb prem">PREM</span>';
+    items+=`<div class="ritem ${dn}" data-k="${k}"><span class="rbx"></span><a href="${THM}${rm[0]}" target="_blank" rel="noopener">${rm[1]}</a><span class="diff ${rm[2]}">${rm[2]}</span>${fb}</div>`;
+  });
+  const card=document.createElement('div');card.className='rcat';
+  card.innerHTML=`<div class="rcathead"><span class="rcaticon">${c.ic}</span><span class="rcattitle">${c.t}</span><span class="rcatcount">${c.r.length}</span><span class="chev">▶</span></div><div class="rcatbody"><div class="rlist">${items}</div></div>`;
+  host.appendChild(card);
+});
+document.querySelectorAll('.rcathead').forEach(h=>h.addEventListener('click',()=>h.parentElement.classList.toggle('open')));
+document.querySelectorAll('.ritem').forEach(it=>it.addEventListener('click',e=>{
+  if(e.target.tagName==='A')return;
+  const k=it.getAttribute('data-k');
+  if(rs[k]){delete rs[k];it.classList.remove('done');}else{rs[k]=1;it.classList.add('done');}
+  rsave();rupd();
+}));
+function rupd(){const d=Object.keys(rs).filter(k=>rs[k]).length,p=rtotal?Math.round(d/rtotal*100):0;
+  const bar=document.getElementById('roomsbar');if(bar)bar.style.width=p+'%';
+  const cc=document.getElementById('roomscounter');if(cc)cc.textContent=d+' / '+rtotal;
+  const pc=document.getElementById('roomspct');if(pc)pc.textContent=p+'%';}
+const tt=document.getElementById('roomstotal');if(tt)tt.textContent=rtotal;
+rupd();
+const rr=document.getElementById('roomsreset');if(rr)rr.addEventListener('click',()=>{if(confirm('إعادة تعيين تقدّم الغرف؟')){rs={};rsave();document.querySelectorAll('.ritem.done').forEach(e=>e.classList.remove('done'));rupd();}});
+})();
+</script>
+</body>
+</html>
